@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yaw Farm Coffee Roaster — Las Vegas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+  /* ─── RESET & TOKENS ─── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --espresso:    #2B1E16;
+    --cream:       #F8F2E9;
+    --gold:        #C28A3D;
+    --gold-light:  #D4A55A;
+    --sage:        #5A6A4A;
+    --latte:       #D9C4A9;
+    --latte-dark:  #A88E6E;
+    --white:       #FFFFFF;
+    --ff-head:     'Playfair Display', Georgia, serif;
+    --ff-body:     'Inter', system-ui, sans-serif;
+    --ff-accent:   'Cormorant Garamond', Georgia, serif;
+    --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--cream);
+    color: var(--espresso);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 72px;
+    background: rgba(43, 30, 22, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(194, 138, 61, 0.2);
+    transition: background 0.3s;
+  }
+
+  .nav-logo {
+    font-family: var(--ff-head);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--ff-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--latte);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-family: var(--ff-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--espresso);
+    background: var(--gold);
+    border: none;
+    padding: 0.625rem 1.5rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--espresso);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(194, 138, 61, 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(90, 106, 74, 0.15) 0%, transparent 60%),
+      var(--espresso);
+  }
+
+  /* Animated coffee beans */
+  .bean-float {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(194, 138, 61, 0.3);
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(0) scale(1); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-80vh) scale(0.3); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--ff-accent);
+    font-size: 1.125rem;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .hero-headline {
+    font-family: var(--ff-head);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-headline em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-family: var(--ff-body);
+    font-size: clamp(0.9rem, 2vw, 1.125rem);
+    color: var(--latte);
+    font-weight: 300;
+    max-width: 580px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3.5rem;
+  }
+
+  .btn-primary {
+    font-family: var(--ff-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--espresso);
+    background: var(--gold);
+    border: 2px solid var(--gold);
+    padding: 1rem 2.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(194, 138, 61, 0.3);
+  }
+
+  .btn-ghost {
+    font-family: var(--ff-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cream);
+    background: transparent;
+    border: 2px solid rgba(248, 242, 233, 0.35);
+    padding: 1rem 2.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--latte);
+    background: rgba(248, 242, 233, 0.07);
+    transform: translateY(-2px);
+  }
+
+  .hero-trust {
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .trust-item .stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+  }
+
+  .trust-item .label {
+    font-family: var(--ff-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--latte);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .trust-item .value {
+    font-family: var(--ff-head);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .trust-divider {
+    width: 1px;
+    height: 48px;
+    background: rgba(217, 196, 169, 0.25);
+    align-self: center;
+  }
+
+  /* ─── SECTION DIVIDER (coffee ring) ─── */
+  .ring-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 0;
+    gap: 1.5rem;
+  }
+
+  .ring-divider::before,
+  .ring-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--latte-dark), transparent);
+    max-width: 240px;
+  }
+
+  .ring-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ring-icon::after {
+    content: '';
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid rgba(194, 138, 61, 0.5);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 5rem 0; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-eyebrow {
+    font-family: var(--ff-accent);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    display: block;
+    margin-bottom: 0.75rem;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: var(--ff-head);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--espresso);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-family: var(--ff-body);
+    font-size: 1.0625rem;
+    color: var(--latte-dark);
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 3.5rem;
+    line-height: 1.75;
+  }
+
+  /* ─── WHY SECTION ─── */
+  .why-section { background: var(--espresso); }
+
+  .why-section .section-title { color: var(--cream); }
+  .why-section .section-eyebrow { color: var(--gold); }
+  .why-section .section-subtitle { color: var(--latte); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5px;
+    background: rgba(194, 138, 61, 0.15);
+    border: 1.5px solid rgba(194, 138, 61, 0.15);
+  }
+
+  .why-card {
+    background: #1E140D;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: background 0.3s;
+  }
+
+  .why-card:hover { background: #251810; }
+
+  .why-num {
+    font-family: var(--ff-accent);
+    font-size: 3rem;
+    font-weight: 400;
+    color: rgba(194, 138, 61, 0.25);
+    line-height: 1;
+  }
+
+  .why-card h3 {
+    font-family: var(--ff-head);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+
+  .why-card p {
+    font-size: 0.9rem;
+    color: var(--latte);
+    line-height: 1.75;
+  }
+
+  .why-reviews {
+    margin-top: 3.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: rgba(248, 242, 233, 0.04);
+    border: 1px solid rgba(194, 138, 61, 0.2);
+    padding: 2rem;
+  }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .review-text {
+    font-family: var(--ff-accent);
+    font-size: 1.125rem;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+
+  /* ─── DRINKS SECTION ─── */
+  .drinks-section { background: var(--cream); }
+
+  .drinks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--latte);
+    border: 1px solid var(--latte);
+  }
+
+  .drink-card {
+    background: var(--cream);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s var(--ease-out);
+    cursor: pointer;
+  }
+
+  .drink-card:hover { transform: translateY(-4px); background: var(--white); }
+
+  .drink-visual {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .drink-visual-blackberry { background: linear-gradient(135deg, #1A0A2E 0%, #2E1040 40%, #1A0A2E 100%); }
+  .drink-visual-spicy      { background: linear-gradient(135deg, #2A1008 0%, #3D1A08 40%, #1E0C04 100%); }
+  .drink-visual-vanilla    { background: linear-gradient(135deg, #2B2419 0%, #3D3120 40%, #2B2419 100%); }
+  .drink-visual-cold       { background: linear-gradient(135deg, #0D1A14 0%, #1A2E22 40%, #0D1A14 100%); }
+
+  .drink-info {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .drink-name {
+    font-family: var(--ff-head);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--espresso);
+  }
+
+  .drink-desc {
+    font-size: 0.875rem;
+    color: var(--latte-dark);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .drink-tag {
+    font-family: var(--ff-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: auto;
+  }
+
+  .view-menu-wrap {
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  /* ─── STORY SECTION ─── */
+  .story-section {
+    background: var(--white);
+    overflow: hidden;
+  }
+
+  .story-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: stretch;
+    min-height: 520px;
+  }
+
+  .story-visual {
+    background:
+      radial-gradient(ellipse 60% 50% at 40% 60%, rgba(194, 138, 61, 0.3) 0%, transparent 70%),
+      var(--espresso);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-visual-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .bean-ring {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(194, 138, 61, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .bean-ring::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(194, 138, 61, 0.2);
+  }
+
+  .bean-core {
+    font-size: 4rem;
+  }
+
+  .story-stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--ff-head);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: var(--ff-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--latte);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .story-text {
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .story-text .section-eyebrow { text-align: left; }
+  .story-text .section-title   { text-align: left; font-size: 2.25rem; }
+
+  .story-body {
+    font-size: 1rem;
+    color: #5A4A3C;
+    line-height: 1.9;
+  }
+
+  .story-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .story-features li {
+    font-size: 0.9rem;
+    color: var(--espresso);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .story-features li::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ─── ROASTING SECTION ─── */
+  .roasting-section {
+    background: var(--espresso);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .roasting-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(194, 138, 61, 0.1) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 10% 80%, rgba(90, 106, 74, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .roasting-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .roasting-text { }
+
+  .roasting-text .section-eyebrow,
+  .roasting-text .section-title,
+  .roasting-text .section-subtitle {
+    text-align: left;
+  }
+
+  .roasting-text .section-title { color: var(--cream); margin-bottom: 0.75rem; }
+  .roasting-text .section-subtitle { color: var(--latte); margin: 0 0 2rem; }
+
+  .roasting-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .perk {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(194, 138, 61, 0.15);
+    background: rgba(248, 242, 233, 0.03);
+    transition: border-color 0.25s, background 0.25s;
+  }
+
+  .perk:hover {
+    border-color: rgba(194, 138, 61, 0.35);
+    background: rgba(248, 242, 233, 0.06);
+  }
+
+  .perk-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(194, 138, 61, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.125rem;
+    flex-shrink: 0;
+  }
+
+  .perk-body h4 {
+    font-family: var(--ff-head);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+
+  .perk-body p {
+    font-size: 0.8125rem;
+    color: var(--latte);
+    line-height: 1.6;
+  }
+
+  .roasting-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: rgba(194, 138, 61, 0.15);
+    border: 1.5px solid rgba(194, 138, 61, 0.15);
+    height: 440px;
+  }
+
+  .showcase-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: #1E140D;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .showcase-panel .big-emoji { font-size: 3rem; }
+
+  .showcase-panel h4 {
+    font-family: var(--ff-head);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cream);
+  }
+
+  .showcase-panel p {
+    font-size: 0.8rem;
+    color: var(--latte);
+    line-height: 1.5;
+  }
+
+  .showcase-panel.featured {
+    background: linear-gradient(135deg, #251810 0%, #1A100A 100%);
+    border-left: 2px solid var(--gold);
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-section { background: var(--cream); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--latte);
+  }
+
+  .testimonial-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .testimonial-card .stars {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    display: block;
+  }
+
+  .testimonial-quote {
+    font-family: var(--ff-accent);
+    font-size: 1.1875rem;
+    font-style: italic;
+    color: var(--espresso);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .testimonial-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .testimonial-name {
+    font-family: var(--ff-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--espresso);
+    letter-spacing: 0.05em;
+  }
+
+  .testimonial-origin {
+    font-size: 0.75rem;
+    color: var(--latte-dark);
+  }
+
+  /* ─── BEANS SHOP ─── */
+  .beans-section {
+    background: var(--sage);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .beans-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(248, 242, 233, 0.05) 0%, transparent 70%);
+  }
+
+  .beans-section .section-title  { color: var(--cream); }
+  .beans-section .section-eyebrow { color: rgba(248, 242, 233, 0.7); }
+  .beans-section .section-subtitle { color: rgba(217, 196, 169, 0.85); }
+
+  .beans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: rgba(248, 242, 233, 0.1);
+    border: 1px solid rgba(248, 242, 233, 0.1);
+    position: relative;
+    z-index: 1;
+  }
+
+  .bean-product {
+    background: rgba(90, 106, 74, 0.6);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: background 0.25s;
+  }
+
+  .bean-product:hover { background: rgba(90, 106, 74, 0.9); }
+
+  .bean-product .product-icon { font-size: 2rem; }
+
+  .bean-product h3 {
+    font-family: var(--ff-head);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+
+  .bean-product p {
+    font-size: 0.8rem;
+    color: rgba(217, 196, 169, 0.8);
+    line-height: 1.6;
+  }
+
+  .product-price {
+    font-family: var(--ff-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-top: auto;
+  }
+
+  .beans-cta-wrap {
+    text-align: center;
+    margin-top: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-cream {
+    font-family: var(--ff-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--espresso);
+    background: var(--cream);
+    border: 2px solid var(--cream);
+    padding: 1rem 2.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+
+  .btn-cream:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+
+  /* ─── VISIT SECTION ─── */
+  .visit-section { background: var(--white); }
+
+  .visit-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .visit-map {
+    background: var(--espresso);
+    height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .map-placeholder .pin { font-size: 3rem; }
+
+  .map-placeholder p {
+    font-family: var(--ff-accent);
+    font-size: 1.125rem;
+    font-style: italic;
+    color: var(--latte);
+  }
+
+  .map-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-image:
+      linear-gradient(var(--gold) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .visit-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-top: 0.5rem;
+  }
+
+  .visit-info .section-eyebrow,
+  .visit-info .section-title {
+    text-align: left;
+  }
+
+  .visit-info .section-title { font-size: 2.25rem; }
+
+  .info-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .info-block {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .info-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(194, 138, 61, 0.1);
+    border: 1px solid rgba(194, 138, 61, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .info-content h4 {
+    font-family: var(--ff-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .info-content p {
+    font-size: 0.9rem;
+    color: var(--espresso);
+    line-height: 1.5;
+  }
+
+  .visit-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ─── FINAL CTA ─── */
+  .cta-section {
+    background: var(--gold);
+    padding: 7rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 50%, rgba(43, 30, 22, 0.08) 0%, transparent 70%);
+  }
+
+  .cta-section .container { position: relative; z-index: 1; }
+
+  .cta-section .section-eyebrow {
+    color: rgba(43, 30, 22, 0.6);
+    font-size: 1.0625rem;
+  }
+
+  .cta-headline {
+    font-family: var(--ff-head);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--espresso);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(43, 30, 22, 0.75);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.75;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-dark {
+    font-family: var(--ff-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cream);
+    background: var(--espresso);
+    border: 2px solid var(--espresso);
+    padding: 1rem 2.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+
+  .btn-dark:hover {
+    background: #1A1008;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(43, 30, 22, 0.3);
+  }
+
+  .btn-outline-dark {
+    font-family: var(--ff-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--espresso);
+    background: transparent;
+    border: 2px solid rgba(43, 30, 22, 0.5);
+    padding: 1rem 2.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+
+  .btn-outline-dark:hover {
+    border-color: var(--espresso);
+    background: rgba(43, 30, 22, 0.07);
+    transform: translateY(-2px);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #1A100A;
+    padding: 4rem 0 2rem;
+    border-top: 1px solid rgba(194, 138, 61, 0.15);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(248, 242, 233, 0.08);
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand { }
+
+  .footer-logo {
+    font-family: var(--ff-head);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--cream);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  .footer-tagline {
+    font-family: var(--ff-accent);
+    font-size: 0.875rem;
+    font-style: italic;
+    color: rgba(217, 196, 169, 0.7);
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(194, 138, 61, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--latte);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .footer-col h4 {
+    font-family: var(--ff-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-col ul li a {
+    font-size: 0.875rem;
+    color: rgba(217, 196, 169, 0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+    line-height: 1.5;
+    display: block;
+  }
+
+  .footer-col ul li a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(217, 196, 169, 0.4);
+  }
+
+  .footer-sub-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-sub-links a {
+    font-size: 0.75rem;
+    color: rgba(217, 196, 169, 0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-sub-links a:hover { color: var(--latte); }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+
+    .story-inner,
+    .roasting-inner,
+    .visit-inner { grid-template-columns: 1fr; }
+
+    .story-visual { min-height: 280px; }
+
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 3.5rem 0; }
+    .footer-top { grid-template-columns: 1fr; }
+    .hero-headline { font-size: 2.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+
+</head>
+<body>
+
+<!-- ────────────────────────────── NAVIGATION ────────────────────────────── -->
+<nav aria-label="Main navigation">
+  <a href="#" class="nav-logo">Yaw <span>Farm</span></a>
+  <ul class="nav-links" role="list">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#beans">Coffee Beans</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a href="tel:7027477274" class="nav-cta">Call Us</a>
+</nav>
+
+<!-- ────────────────────────────── HERO ────────────────────────────── -->
+<section class="hero" aria-label="Welcome">
+  <div class="hero-bg"></div>
+
+  <!-- Floating particles -->
+  <div class="bean-float" style="left:10%;animation-duration:12s;animation-delay:0s;width:3px;height:3px;"></div>
+  <div class="bean-float" style="left:25%;animation-duration:18s;animation-delay:3s;width:5px;height:5px;"></div>
+  <div class="bean-float" style="left:42%;animation-duration:14s;animation-delay:1.5s;width:3px;height:3px;"></div>
+  <div class="bean-float" style="left:60%;animation-duration:20s;animation-delay:5s;width:4px;height:4px;"></div>
+  <div class="bean-float" style="left:75%;animation-duration:16s;animation-delay:2s;width:3px;height:3px;"></div>
+  <div class="bean-float" style="left:88%;animation-duration:22s;animation-delay:7s;width:5px;height:5px;"></div>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow">Las Vegas' Most Loved Coffee Experience</span>
+
+    <h1 class="hero-headline">
+      From Farm<br>to <em>Cup.</em><br>Crafted With Soul.
+    </h1>
+
+    <p class="hero-sub">
+      Small-batch roasted beans. Signature handcrafted drinks. Farm-inspired atmosphere. The coffee destination locals and visitors can't stop talking about.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore the Menu</a>
+      <a href="#beans" class="btn-ghost">Shop Coffee Beans</a>
+    </div>
+
+    <div class="hero-trust" aria-label="Trust indicators">
+      <div class="trust-item">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span class="value">4.8</span>
+        <span class="label">Average Rating</span>
+      </div>
+      <div class="trust-divider" aria-hidden="true"></div>
+      <div class="trust-item">
+        <span class="value">500+</span>
+        <span class="label">Five-Star Reviews</span>
+      </div>
+      <div class="trust-divider" aria-hidden="true"></div>
+      <div class="trust-item">
+        <span class="value">Daily</span>
+        <span class="label">Freshly Roasted</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────── WHY ────────────────────────────── -->
+<section class="why-section" id="why">
+  <div class="container">
+    <span class="section-eyebrow reveal">Why Everyone Keeps Coming Back</span>
+    <h2 class="section-title reveal">A Coffee Destination,<br>Not Just a Coffee Shop</h2>
+    <p class="section-subtitle reveal">Every detail — from the bean to the cup — is crafted with intention.</p>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-num">01</span>
+        <h3>Signature Drinks You Can't Find Elsewhere</h3>
+        <p>From the famous Blackberry Yawtte to the Spicy Mexican Chocolate Latte, every recipe is crafted to surprise and stay with you.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <span class="why-num">02</span>
+        <h3>Fast Service, Never Rushed</h3>
+        <p>Long lines move quickly thanks to a passionate team that values your time without ever cutting corners on craft.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <span class="why-num">03</span>
+        <h3>In-House Roasted, Every Single Day</h3>
+        <p>Every cup starts with carefully selected beans roasted on-site. The difference is in the first sip.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <span class="why-num">04</span>
+        <h3>Hospitality That Feels Like Home</h3>
+        <p>Guests aren't customers here. They're family. You'll feel the difference the moment you walk through the door.</p>
+      </div>
+    </div>
+
+    <div class="why-reviews" aria-label="Customer reviews">
+      <div class="review-card reveal">
+        <span class="review-stars" aria-label="5 stars">★★★★★</span>
+        <p class="review-text">"The blackberry latte is unlike anything I've tasted. Completely unique and absolutely delicious."</p>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <span class="review-stars" aria-label="5 stars">★★★★★</span>
+        <p class="review-text">"The coffee was fresh and incredibly smooth. You can tell the beans are roasted with care."</p>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <span class="review-stars" aria-label="5 stars">★★★★★</span>
+        <p class="review-text">"The farm décor, the service, the spicy Mexican latte — every part of the experience was unforgettable."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────── DRINKS ────────────────────────────── -->
+<section class="drinks-section" id="menu">
+  <div class="container">
+    <span class="section-eyebrow reveal">Signature Favorites</span>
+    <h2 class="section-title reveal">Drinks Worth Driving<br>Across Town For</h2>
+    <p class="section-subtitle reveal">Each recipe is a statement — bold, handcrafted, and entirely Yaw Farm.</p>
+
+    <div class="drinks-grid">
+      <article class="drink-card reveal">
+        <div class="drink-visual drink-visual-blackberry" aria-hidden="true">🫐</div>
+        <div class="drink-info">
+          <h3 class="drink-name">Blackberry Yawtte</h3>
+          <p class="drink-desc">Rich espresso, velvety steamed milk, and the bright sweetness of fresh blackberry. Our most talked-about drink.</p>
+          <span class="drink-tag">Fan Favorite</span>
+        </div>
+      </article>
+
+      <article class="drink-card reveal reveal-delay-1">
+        <div class="drink-visual drink-visual-spicy" aria-hidden="true">🌶️</div>
+        <div class="drink-info">
+          <h3 class="drink-name">Spicy Mexican Yawtte</h3>
+          <p class="drink-desc">Dark chocolate, warming cinnamon, and a subtle heat that builds beautifully with every sip.</p>
+          <span class="drink-tag">House Special</span>
+        </div>
+      </article>
+
+      <article class="drink-card reveal reveal-delay-2">
+        <div class="drink-visual drink-visual-vanilla" aria-hidden="true">☁️</div>
+        <div class="drink-info">
+          <h3 class="drink-name">Vanilla Cloud Latte</h3>
+          <p class="drink-desc">Silky vanilla foam drifting above expertly roasted espresso. Elegant simplicity at its best.</p>
+          <span class="drink-tag">Bestseller</span>
+        </div>
+      </article>
+
+      <article class="drink-card reveal reveal-delay-3">
+        <div class="drink-visual drink-visual-cold" aria-hidden="true">🧊</div>
+        <div class="drink-info">
+          <h3 class="drink-name">Farmhouse Cold Brew</h3>
+          <p class="drink-desc">Slow-steeped for 18 hours in filtered water. The result is exceptionally smooth, never bitter.</p>
+          <span class="drink-tag">Cold &amp; Bold</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="view-menu-wrap reveal">
+      <a href="#" class="btn-primary">View Full Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────── STORY ────────────────────────────── -->
+<section class="story-section" id="story">
+  <div class="story-inner">
+    <div class="story-visual">
+      <div class="story-visual-inner">
+        <div class="bean-ring" aria-hidden="true">
+          <span class="bean-core">☕</span>
+        </div>
+        <div style="display:flex;gap:3rem;">
+          <div class="story-stat">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Small Batch</span>
+          </div>
+          <div class="story-stat">
+            <span class="stat-num">4.8★</span>
+            <span class="stat-label">Guest Rating</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-text">
+      <span class="section-eyebrow reveal">Our Story</span>
+      <h2 class="section-title reveal">Coffee With<br>Character</h2>
+      <p class="story-body reveal">
+        Yaw Farm Coffee Roaster was built on a simple belief: extraordinary coffee starts long before the first sip. Every bean is carefully sourced, expertly roasted, and thoughtfully brewed to create flavors guests remember long after they leave.
+      </p>
+      <p class="story-body reveal">
+        Inspired by the warmth of farm life and driven by a relentless commitment to quality, Yaw Farm has become one of Las Vegas' most beloved specialty coffee destinations.
+      </p>
+      <ul class="story-features reveal">
+        <li>Premium beans, carefully sourced</li>
+        <li>Small-batch roasted in-house daily</li>
+        <li>Handcrafted drinks, every single time</li>
+        <li>Farm-inspired warmth, always</li>
+      </ul>
+      <a href="#" class="btn-primary reveal" style="align-self:flex-start;margin-top:0.5rem;">Discover Our Roasting Process</a>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────── ROASTING ────────────────────────────── -->
+<section class="roasting-section">
+  <div class="container">
+    <div class="roasting-inner">
+      <div class="roasting-text">
+        <span class="section-eyebrow reveal">The Craft Behind Every Cup</span>
+        <h2 class="section-title reveal">Roasted In-House.<br>Crafted to Perfection.</h2>
+        <p class="section-subtitle reveal" style="text-align:left;margin:0 0 2rem;">What separates Yaw Farm from the rest isn't just the beans — it's the obsession.</p>
+
+        <div class="roasting-perks">
+          <div class="perk reveal">
+            <div class="perk-icon" aria-hidden="true">🌱</div>
+            <div class="perk-body">
+              <h4>Premium Bean Sourcing</h4>
+              <p>We partner directly with farmers who share our commitment to sustainable, exceptional coffee.</p>
+            </div>
+          </div>
+          <div class="perk reveal reveal-delay-1">
+            <div class="perk-icon" aria-hidden="true">🔥</div>
+            <div class="perk-body">
+              <h4>Small-Batch Roasting</h4>
+              <p>Every roast is carefully monitored to hit its peak flavor window — and no more.</p>
+            </div>
+          </div>
+          <div class="perk reveal reveal-delay-2">
+            <div class="perk-icon" aria-hidden="true">🎯</div>
+            <div class="perk-body">
+              <h4>Consistent Flavor Profiles</h4>
+              <p>Our quality control ensures the cup you love today is exactly the cup you get tomorrow.</p>
+            </div>
+          </div>
+          <div class="perk reveal reveal-delay-3">
+            <div class="perk-icon" aria-hidden="true">🌿</div>
+            <div class="perk-body">
+              <h4>Seasonal Specialty Releases</h4>
+              <p>Watch for limited single-origins and seasonal blends that keep the menu exciting year-round.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="roasting-showcase reveal" aria-hidden="true">
+        <div class="showcase-panel featured">
+          <span class="big-emoji">⚗️</span>
+          <h4>Precision Roasting</h4>
+          <p>Temperature-controlled, timed to the second</p>
+        </div>
+        <div class="showcase-panel">
+          <span class="big-emoji">🧪</span>
+          <h4>Cupping Room</h4>
+          <p>Every batch tasted before it leaves the roastery</p>
+        </div>
+        <div class="showcase-panel">
+          <span class="big-emoji">📦</span>
+          <h4>Same-Day Fresh</h4>
+          <p>Roasted and served within 24 hours</p>
+        </div>
+        <div class="showcase-panel">
+          <span class="big-emoji">🌍</span>
+          <h4>Origin-to-Cup</h4>
+          <p>Full traceability on every single-origin bean</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────── TESTIMONIALS ────────────────────────────── -->
+<section class="testimonials-section">
+  <div class="container">
+    <span class="section-eyebrow reveal">What People Are Saying</span>
+    <h2 class="section-title reveal">World-Class in<br>the Heart of Las Vegas</h2>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <span class="stars" aria-label="5 stars">★★★★★</span>
+        <p class="testimonial-quote">"This place deserves every bit of the hype. The coffee is smooth, rich, and completely unforgettable."</p>
+        <div class="testimonial-meta">
+          <span class="testimonial-name">Sarah M.</span>
+          <span class="testimonial-origin">Las Vegas local</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-1">
+        <span class="stars" aria-label="5 stars">★★★★★</span>
+        <p class="testimonial-quote">"The best coffee stop of our entire Vegas trip. The farm atmosphere was a beautiful surprise — nothing like we expected."</p>
+        <div class="testimonial-meta">
+          <span class="testimonial-name">James &amp; Dana R.</span>
+          <span class="testimonial-origin">Visiting from Chicago</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-2">
+        <span class="stars" aria-label="5 stars">★★★★★</span>
+        <p class="testimonial-quote">"The atmosphere, the service, the drinks — all world class. I drive across town twice a week. Worth every minute."</p>
+        <div class="testimonial-meta">
+          <span class="testimonial-name">Priya K.</span>
+          <span class="testimonial-origin">Summerlin, Las Vegas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────── BEANS SHOP ────────────────────────────── -->
+<section class="beans-section" id="beans">
+  <div class="container">
+    <span class="section-eyebrow reveal">Take It Home</span>
+    <h2 class="section-title reveal">Bring Yaw Farm<br>Into Your Morning</h2>
+    <p class="section-subtitle reveal">Every bag is roasted to order. Fresh. Never sitting on a shelf.</p>
+
+    <div class="beans-grid">
+      <div class="bean-product reveal">
+        <div class="product-icon" aria-hidden="true">🏡</div>
+        <h3>Signature House Roast</h3>
+        <p>Our most beloved blend. Balanced, smooth, and crafted for everyday excellence.</p>
+        <span class="product-price">From $18</span>
+      </div>
+
+      <div class="bean-product reveal reveal-delay-1">
+        <div class="product-icon" aria-hidden="true">⚡</div>
+        <h3>Espresso Blend</h3>
+        <p>Deep, bold, and built for pressure. The backbone of every signature drink.</p>
+        <span class="product-price">From $20</span>
+      </div>
+
+      <div class="bean-product reveal reveal-delay-2">
+        <div class="product-icon" aria-hidden="true">🌿</div>
+        <h3>Seasonal Reserve</h3>
+        <p>Limited quantities. Exceptional origins. Available for a short time only.</p>
+        <span class="product-price">From $26</span>
+      </div>
+
+      <div class="bean-product reveal reveal-delay-3">
+        <div class="product-icon" aria-hidden="true">🌍</div>
+        <h3>Single-Origin Collection</h3>
+        <p>Explore distinct flavor profiles from Ethiopia, Colombia, Guatemala, and beyond.</p>
+        <span class="product-price">From $24</span>
+      </div>
+    </div>
+
+    <div class="beans-cta-wrap reveal">
+      <a href="#" class="btn-cream">Shop All Coffee Beans</a>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────── VISIT ────────────────────────────── -->
+<section class="visit-section" id="visit">
+  <div class="container">
+    <div class="visit-inner">
+      <div class="visit-map reveal" aria-label="Map placeholder">
+        <div class="map-grid" aria-hidden="true"></div>
+        <div class="map-placeholder">
+          <div class="pin" aria-hidden="true">📍</div>
+          <p>7034 W Charleston Blvd<br>Las Vegas, Nevada</p>
+          <a href="https://maps.google.com/?q=7034+W+Charleston+Blvd+Las+Vegas+NV" class="btn-primary" style="margin-top:1rem;font-size:0.75rem;">Open in Google Maps</a>
+        </div>
+      </div>
+
+      <div class="visit-info">
+        <span class="section-eyebrow reveal">Come See Us</span>
+        <h2 class="section-title reveal">Visit the<br>Roastery</h2>
+
+        <div class="info-blocks">
+          <div class="info-block reveal">
+            <div class="info-icon" aria-hidden="true">📍</div>
+            <div class="info-content">
+              <h4>Address</h4>
+              <p>7034 W Charleston Blvd<br>Las Vegas, Nevada</p>
+            </div>
+          </div>
+
+          <div class="info-block reveal reveal-delay-1">
+            <div class="info-icon" aria-hidden="true">🕐</div>
+            <div class="info-content">
+              <h4>Hours</h4>
+              <p>Open Daily — call ahead to confirm seasonal times</p>
+            </div>
+          </div>
+
+          <div class="info-block reveal reveal-delay-2">
+            <div class="info-icon" aria-hidden="true">📞</div>
+            <div class="info-content">
+              <h4>Phone</h4>
+              <p><a href="tel:7027477274" style="color:var(--espresso);text-decoration:none;">(702) 747-7274</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="visit-buttons reveal">
+          <a href="https://maps.google.com/?q=7034+W+Charleston+Blvd+Las+Vegas+NV" class="btn-primary">Get Directions</a>
+          <a href="tel:7027477274" class="btn-ghost" style="border-color:rgba(43,30,22,0.3);color:var(--espresso);">Call Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────── FINAL CTA ────────────────────────────── -->
+<section class="cta-section">
+  <div class="container">
+    <span class="section-eyebrow">Every Great Day</span>
+    <h2 class="cta-headline">Starts With<br>Great Coffee.</h2>
+    <p class="cta-sub">Experience handcrafted drinks, expertly roasted beans, and the hospitality that made Yaw Farm a Las Vegas favorite.</p>
+    <div class="cta-buttons">
+      <a href="#visit" class="btn-dark">Visit Today</a>
+      <a href="#menu" class="btn-outline-dark">Explore Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────── FOOTER ────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">Yaw <span>Farm</span></span>
+        <span class="footer-tagline">Where Exceptional Coffee Meets Genuine Hospitality.</span>
+        <div class="social-links" aria-label="Social media">
+          <a href="#" class="social-link" aria-label="Instagram">IG</a>
+          <a href="#" class="social-link" aria-label="Facebook">FB</a>
+          <a href="#" class="social-link" aria-label="TikTok">TT</a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Site links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#beans">Coffee Beans</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#visit">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h4>Experience</h4>
+        <ul>
+          <li><a href="#">Signature Drinks</a></li>
+          <li><a href="#">The Roastery</a></li>
+          <li><a href="#">Seasonal Releases</a></li>
+          <li><a href="#">Private Events</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <ul>
+          <li><a href="#">7034 W Charleston Blvd</a></li>
+          <li><a href="#">Las Vegas, Nevada</a></li>
+          <li><a href="tel:7027477274">(702) 747-7274</a></li>
+          <li><a href="#">Open Daily</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copy">© Yaw Farm Coffee Roaster. Crafted with passion. Served with heart.</span>
+      <div class="footer-sub-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ────────────────────────────── SCRIPTS ────────────────────────────── -->
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
